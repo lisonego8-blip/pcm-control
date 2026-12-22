@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PCM CONTROL | Manutenção Industrial</title>
+<style>
+:root{--navy:#17365d;--blue:#2563eb;--bg:#f4f7fb;--line:#e4eaf2;--muted:#64748b;--green:#16834a;--red:#c24141}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#172033}
+header{background:#fff;border-bottom:1px solid var(--line);padding:18px clamp(16px,4vw,42px);display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:0;z-index:3}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:12px;background:var(--navy);color:white;display:grid;place-items:center;font-weight:800;letter-spacing:-1px}.brand strong{display:block;color:var(--navy);font-size:18px}.brand small{color:var(--muted)}
+header .tag{background:#eaf1fb;color:var(--navy);padding:7px 11px;border-radius:30px;font-size:12px;font-weight:700}
+main{max-width:1200px;margin:28px auto;padding:0 18px}.intro{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:20px}.intro h1{margin:0;color:var(--navy);font-size:27px}.intro p{margin:5px 0 0;color:var(--muted)}
+button{border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer;font-size:14px}.primary{background:var(--blue);color:#fff}.secondary{background:#edf2f8;color:#26364c}.danger{background:#fff0f0;color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.card,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 2px 8px #17365d08}.stat{padding:17px}.stat span{color:var(--muted);font-size:13px}.stat strong{display:block;font-size:29px;color:var(--navy);margin-top:5px}
+.layout{display:grid;grid-template-columns: minmax(300px,.85fr) minmax(0,1.5fr);gap:16px}.panel{padding:19px}.panel h2{font-size:17px;color:var(--navy);margin:0 0 15px}
+label{display:block;font-size:12px;color:#43536a;font-weight:700;margin:12px 0 5px}input,select,textarea{width:100%;border:1px solid #d6deea;border-radius:9px;padding:11px 12px;font:inherit;background:#fff;color:#172033;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb18}textarea{min-height:90px;resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.full{grid-column:1/-1}.actions{display:flex;gap:8px;margin-top:16px}.actions button{flex:1}
+.toolbar{display:flex;gap:8px;margin-bottom:12px}.toolbar input{flex:1}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em;background:#f8fafc}.pill{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700;background:#edf2f8;color:#334155}.pill.Aberta{background:#fff3df;color:#9a5a00}.pill.Andamento{background:#e8f0ff;color:#1d4ed8}.pill.Concluída{background:#e5f7ed;color:#167343}.empty{text-align:center;color:var(--muted);padding:30px}
+.notice{font-size:12px;color:var(--muted);margin-top:12px}.smallbtn{padding:7px 9px;font-size:12px}.statusselect{min-width:120px;padding:7px;font-size:12px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:430px){header{padding:13px}.intro h1{font-size:23px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:24px}.panel{padding:14px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">PCM</div><div><strong>PCM CONTROL</strong><small>Manutenção Industrial</small></div></div><span class="tag">GESTÃO DE OS</span></header>
+<main>
+<section class="intro"><div><h1>Painel de Manutenção</h1><p>Controle suas ordens de serviço em um só lugar.</p></div><button class="primary" onclick="document.querySelector('#equipamento').focus()">＋ Nova ordem de serviço</button></section>
+<section class="stats">
+<div class="card stat"><span>Total de OS</span><strong id="total">0</strong></div>
+<div class="card stat"><span>Abertas</span><strong id="abertas">0</strong></div>
+<div class="card stat"><span>Em andamento</span><strong id="andamento">0</strong></div>
+<div class="card stat"><span>Concluídas</span><strong id="concluidas">0</strong></div>
+</section>
+<section class="layout">
+<div class="panel"><h2>Cadastro de ordem de serviço</h2>
+<form id="form"><div class="formgrid">
+<div class="full"><label for="equipamento">Equipamento *</label><input id="equipamento" required placeholder="Ex.: Bomba centrífuga"></div>
+<div><label for="setor">Setor *</label><input id="setor" required placeholder="Ex.: Produção"></div>
+<div><label for="tipo">Tipo *</label><select id="tipo" required><option value="">Selecione</option><option>Preventiva</option><option>Corretiva</option><option>Preditiva</option><option>Inspeção</option><option>Melhoria</option></select></div>
+<div><label for="prioridade">Prioridade *</label><select id="prioridade" required><option value="">Selecione</option><option>Baixa</option><option>Média</option><option>Alta</option><option>Crítica</option></select></div>
+<div><label for="prazo">Prazo</label><input id="prazo" type="date"></div>
+<div class="full"><label for="responsavel">Responsável</label><input id="responsavel" placeholder="Nome do responsável"></div>
+<div class="full"><label for="descricao">Descrição do serviço *</label><textarea id="descricao" required placeholder="Descreva a falha, atividade ou serviço solicitado..."></textarea></div>
+</div><div class="actions"><button class="primary" type="submit">Salvar ordem</button><button class="secondary" type="reset">Limpar</button></div></form>
+<p class="notice">Os registros ficam em um banco compartilhado conectado ao serviço. Qualquer pessoa com o link poderá visualizar e alterar as OS.</p>
+</div>
+<div class="panel"><h2>Ordens de serviço</h2><div class="toolbar"><input id="busca" placeholder="Buscar OS, equipamento ou setor..."><button class="secondary" onclick="carregar()">Atualizar</button></div>
+<div class="tablewrap"><table><thead><tr><th>Nº OS</th><th>Equipamento / setor</th><th>Prioridade</th><th>Status</th><th>Prazo</th><th>Ação</th></tr></thead><tbody id="lista"><tr><td colspan="6" class="empty">Carregando ordens...</td></tr></tbody></table></div>
+</div></section></main>
+<script>
+let ordens=[];
+const $=id=>document.getElementById(id);
+function fmt(d){return d?new Date(d+'T00:00:00').toLocaleDateString('pt-BR'):'—'}
+function render(){
+ $('total').textContent=ordens.length;$('abertas').textContent=ordens.filter(x=>x.status==='Aberta').length;
+ $('andamento').textContent=ordens.filter(x=>x.status==='Em andamento').length;$('concluidas').textContent=ordens.filter(x=>x.status==='Concluída').length;
+ const q=$('busca').value.toLowerCase();
+ const rows=ordens.filter(x=>[x.numero,x.equipamento,x.setor,x.responsavel].join(' ').toLowerCase().includes(q));
+ $('lista').innerHTML=rows.length?rows.map(x=>`<tr><td><b>${x.numero}</b></td><td>${esc(x.equipamento)}<br><span style="color:#64748b">${esc(x.setor)}</span></td><td>${esc(x.prioridade)}</td><td><select class="statusselect" onchange="mudarStatus(${x.id},this.value)">${['Aberta','Em andamento','Concluída','Cancelada'].map(s=>`<option ${x.status===s?'selected':''}>${s}</option>`).join('')}</select></td><td>${fmt(x.prazo)}</td><td><button class="danger smallbtn" onclick="excluir(${x.id})">Excluir</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Nenhuma ordem encontrada.</td></tr>';
+}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function carregar(){try{const r=await fetch('/api/ordens');if(!r.ok)throw 0;ordens=await r.json();render()}catch(e){$('lista').innerHTML='<tr><td colspan="6" class="empty">Não foi possível conectar ao banco de dados. Verifique a implantação no Render.</td></tr>'}}
+$('form').addEventListener('submit',async e=>{e.preventDefault();const body={equipamento:$('equipamento').value.trim(),setor:$('setor').value.trim(),tipo:$('tipo').value,prioridade:$('prioridade').value,descricao:$('descricao').value.trim(),responsavel:$('responsavel').value.trim(),prazo:$('prazo').value};try{const r=await fetch('/api/ordens',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await r.json();if(!r.ok)throw new Error(data.error);$('form').reset();await carregar();alert(`Ordem ${data.numero} salva com sucesso!`)}catch(err){alert(err.message||'Erro ao salvar. Confira se o banco está conectado.')}});
+async function mudarStatus(id,status){try{const r=await fetch('/api/ordens/'+id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status})});if(!r.ok)throw 0;await carregar()}catch(e){alert('Não foi possível atualizar o status.');carregar()}}
+async function excluir(id){if(!confirm('Deseja excluir esta ordem de serviço?'))return;try{const r=await fetch('/api/ordens/'+id,{method:'DELETE'});if(!r.ok)throw 0;await carregar()}catch(e){alert('Não foi possível excluir a OS.')}} 
+$('busca').addEventListener('input',render);carregar();
+</script></body></html>
